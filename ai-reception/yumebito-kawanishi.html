@@ -227,7 +227,7 @@ function answerFor(raw) {
 const t = (raw || "").replace(/\s+/g, "");
 if (/駐車|車|パーキング/.test(t)) return SHOP.parking? SHOP.parking: "駐車場については正確にお答えできないため、お店に取り次ぎます。ご連絡先を教えていただけますか？";
 if (/営業時間|何時|開いて|閉店|最終受付/.test(t)) return "営業時間は" + SHOP.hoursText + "です。" + (SHOP.closedText? "定休日は" + SHOP.closedText + "です。": "");
-if (/定休|休み|休日/.test(t)) return SHOP.closedText? "定休日は" + SHOP.closedText + "です。": "定休日についてはお店に取り次ぎます。ご連絡先を教えていただけますか？";
+if (/定休|休み|休日/.test(t)) return SHOP.closedText? (SHOP.closedText==="定休日なし" ? "定休日はありません。" : "定休日は" + SHOP.closedText + "です。"): "定休日についてはお店に取り次ぎます。ご連絡先を教えていただけますか？";
 if (/料金|値段|いくら|メニュー|コース|価格|プラン/.test(t)) return "メニューはこちらです。\n" + menuText() + "\nご予約は「予約したい」と送ってください。";
 if (/支払|払い|カード|paypay|ペイペイ|現金/i.test(t)) return SHOP.payment? "お支払いは" + SHOP.payment + "。": "お支払い方法についてはお店に取り次ぎます。ご連絡先を教えていただけますか？";
 if (/キャンセル|変更/.test(t)) return SHOP.cancel? SHOP.cancel + "。変更・キャンセルのご連絡はこのチャットでも受け付けます。": "キャンセル・変更の規定についてはお店に取り次ぎます。ご連絡先を教えていただけますか？";
@@ -292,7 +292,8 @@ return answerFor(raw) || FALLBACK;
 
 // ===== 画面まわり =====
 document.getElementById("shop-name").textContent = SHOP.name;
-document.getElementById("shop-sub").textContent = SHOP.genre + "｜営業時間 " + SHOP.hoursText + (SHOP.closedText? "（" + SHOP.closedText + "定休）": "");
+const closedLabel = SHOP.closedText ? (/不定休|定休日なし/.test(SHOP.closedText) ? "（" + SHOP.closedText.replace("（", "・").replace("）", "") + "）" : "（" + SHOP.closedText + "定休）") : "";
+document.getElementById("shop-sub").textContent = SHOP.genre + "｜営業時間 " + SHOP.hoursText + closedLabel;
 document.getElementById("chat-name").textContent = "AI受付｜" + SHOP.name;
 const mt = document.getElementById("menu-grid");
 SHOP.menus.forEach(m => {

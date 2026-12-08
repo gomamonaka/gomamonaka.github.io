@@ -363,5 +363,20 @@ const pm = document.getElementById("preview-modal");
 document.getElementById("preview-btn").addEventListener("click", () => pm.classList.add("open"));
 document.getElementById("preview-close").addEventListener("click", () => pm.classList.remove("open"));
 </script>
+<script>
+// デモ閲覧計測ビーコン：slug のみ送信（個人情報は送らない）。
+// 本番ホストでのみ発火し、ローカル確認・プレビューでは数えない。
+(() => {
+  if (location.hostname !== "gomamonaka.github.io") return;
+  try {
+    fetch("https://it-yorisoi.jp/api/ai-reception/e", {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=UTF-8" },
+      body: JSON.stringify({ slug: "raku-osaka" }),
+      keepalive: true,
+    }).catch(() => {});
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>

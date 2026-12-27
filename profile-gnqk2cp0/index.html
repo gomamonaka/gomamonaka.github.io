@@ -81,6 +81,17 @@ ol { margin: 0; }
 .b .hero h1 { font-weight: 700; letter-spacing: -.085em; }
 .b .headline { font-weight: 700; }
 .b .birth, .b .hero-intro { color: var(--muted); }
+.b .hero-context {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  color: var(--muted);
+  font-size: .94rem;
+  line-height: 1.85;
+}
 .b .primary { background: var(--accent); color: #fff7f0; }
 .b .hero-proof .metric { color: var(--accent); border-block: 1px solid var(--line); padding: 16px 0 19px; }
 .b .metric-value { margin: 7px 0 11px; }
@@ -89,6 +100,8 @@ ol { margin: 0; }
 .b .career-stats { background: #efe3d2; padding: 17px 18px; border-block: 1px solid var(--line); text-align: center; }
 .b .career-stats > div + div { border-left: 1px solid var(--line); }
 .b .content-section { border-top: 1px solid var(--line); padding-top: 17px; display: grid; grid-template-columns: minmax(9em, 22%) minmax(0, 1fr); gap: 22px; }
+.b .projects-intro { max-width: 48em; margin-bottom: 20px; color: var(--muted); }
+.b .projects-intro strong { color: var(--accent); }
 .b .projects { gap: 13px; }
 .b .project { padding-bottom: 15px; border-bottom: 1px solid var(--line); }
 .b .project:last-child { border-bottom: 0; }
@@ -109,6 +122,7 @@ ol { margin: 0; }
   .hero-intro { font-size: .89rem; }
   .hero-actions { margin-top: 16px; gap: 5px 13px; }
   .b .hero { padding: 29px 0 21px; }
+  .b .hero-context { grid-template-columns: 1fr; gap: 12px; font-size: .89rem; }
   .b .hero-proof .metric { padding: 10px 0; }
   .b .metric-value { margin: 4px 0; }
   .hero-steps li { padding: 6px 0; }
@@ -154,6 +168,10 @@ ol { margin: 0; }
     <div class="metric-bars" aria-hidden="true"><span></span><span></span></div>
     <p class="metric-note">FAQとナレッジを整理し、約60%短縮</p>
   </div></div>
+  <div class="hero-context">
+    <p>元々はインフラ寄りのエンジニアとしてSESからヘルプデスク現場に入り、現場での評価を受けてヘルプデスク側に直接採用されました。ヘルプデスクの中でも開発・インフラに関わる業務を担い続けてきたため、インフラ構築から開発、保守まで一通り対応できます。</p>
+    <p>『何ができるか』という決まった得意分野に閉じず、『何をしてほしい』と言われた困りごとに応えることを大事にしており、ゴールから逆算して、通常の手段にこだわらず回避策や近道も含めた手段を組み立てることが好きです。</p>
+  </div>
 </div>
     <dl class="career-stats" aria-label="経験の概要">
       <div><dt>ITヘルプデスク実務</dt><dd>5<span>年</span></dd></div>
@@ -162,7 +180,9 @@ ol { margin: 0; }
     </dl>
     <section class="content-section" id="projects" aria-labelledby="projects-heading">
   <h2 id="projects-heading">主な実績</h2>
-  <div class="section-body"><div class="projects"><article class="project">
+  <div class="section-body">
+    <p class="projects-intro">役割としては、現場の困りごとを聞き取り、課題を定義し、仕組みとアプリで解決して定着させる<strong>『社内FDE』</strong>に近いもので、平均対応時間の短縮や入力自動化アプリの構築につなげてきました。</p>
+    <div class="projects"><article class="project">
     <p class="project-category">ITヘルプデスク</p>
     <h3>平均対応時間を10分から約4分に</h3>
     <p>FAQとナレッジが8年間整理されておらず、対応に必要な情報を探すのに時間がかかっていました。</p>
